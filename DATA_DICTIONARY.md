@@ -1,8 +1,8 @@
-# Data Dictionary: dataset\_v2.csv
+# Data Dictionary: dataset\_v4.csv
 
 ## Dataset Overview
 
-* **Total Rows:** 1,969 country-years
+* **Total Rows:** 1,956 country-years
 * **Total Columns:** 59 (including target, features, IDs, and tracking flags)
 * **Years Covered:** 2011 – 2024 (Note: Year 2013 is missing because the WHR does not include a 2013 survey)
 * **Countries:** 167
