@@ -21,7 +21,7 @@ The objective of this project is to predict the World Happiness Index across dif
 ## Folder structure
 - `data/raw/` original downloaded data (never edit). See `data/raw/SOURCES.md` for links.
 - `data/reference/` helper mappings (`country_name_map.csv`) and full WHR components (`whr_components.csv`).
-- `data/processed/` final cleaned dataset (`dataset_v2.csv`).
+- `data/processed/` final cleaned dataset (`dataset_v4.csv`).
 - `notebooks/Data-scraping.ipynb` complete data preprocessing and feature engineering pipeline.
 - `DATA_DICTIONARY.md` detailed explanation of all 59 columns in the dataset.
 - `src/` reusable .py code
@@ -32,12 +32,12 @@ The objective of this project is to predict the World Happiness Index across dif
 
 ## How to run
 _TODO: requirements and step-by-step instructions (this becomes the submission README.txt)._
-To reproduce the final dataset (`dataset_v2.csv`):
+To reproduce the final dataset (`dataset_v4.csv`):
 1. Ensure you have `pandas`, `numpy`, and `scikit-learn` installed in your Python environment.
 2. Open Jupyter Notebook.
 3. Navigate to `notebooks/` and open `Data-scraping.ipynb`.
 4. Click **Kernel > Restart & Run All**.
-5. The notebook will read from `../data/raw/` and output the processed dataset to `../data/processed/dataset_v2.csv`.
+5. The notebook will read from `../data/raw/` and output the processed dataset to `../data/processed/dataset_v4.csv`.
 
 ## Data sources
 All data sources are detailed in `data/raw/SOURCES.md`. 
