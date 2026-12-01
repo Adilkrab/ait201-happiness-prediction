@@ -1,0 +1,167 @@
+source,source_name,standard_name,country_code,region
+WHR,Taiwan Province of China,"Taiwan, China",TWN,East Asia
+WHR,Viet Nam,Vietnam,VNM,Southeast Asia
+WHR,Slovakia,Slovak Republic,SVK,Central and Eastern Europe
+WHR,Republic of Korea,"Korea, Rep.",KOR,East Asia
+WHR,Kyrgyzstan,Kyrgyz Republic,KGZ,Commonwealth of Independent States
+WHR,Republic of Moldova,Moldova,MDA,Commonwealth of Independent States
+WHR,Venezuela,"Venezuela, RB",VEN,Latin America and the Caribbean
+WHR,Hong Kong SAR of China,"Hong Kong SAR, China",HKG,East Asia
+WHR,Iran,"Iran, Islamic Rep.",IRN,Middle East and North Africa
+WHR,Congo,"Congo, Rep.",COG,Sub-Saharan Africa
+WHR,State of Palestine,West Bank and Gaza,PSE,Middle East and North Africa
+WHR,Gambia,"Gambia, The",GMB,Sub-Saharan Africa
+WHR,Somalia,"Somalia, Federal Republic of",SOM,Sub-Saharan Africa
+WHR,Egypt,"Egypt, Arab Rep.",EGY,Middle East and North Africa
+WHR,Yemen,"Yemen, Rep.",YEM,Middle East and North Africa
+WHR,DR Congo,"Congo, Dem. Rep.",COD,Sub-Saharan Africa
+WHR,Swaziland,Eswatini,SWZ,Sub-Saharan Africa
+WHR,Syria,Syrian Arab Republic,SYR,Middle East and North Africa
+WB,Finland,Finland,FIN,Western Europe
+WB,Denmark,Denmark,DNK,Western Europe
+WB,Iceland,Iceland,ISL,Western Europe
+WB,Sweden,Sweden,SWE,Western Europe
+WB,Netherlands,Netherlands,NLD,Western Europe
+WB,Costa Rica,Costa Rica,CRI,Latin America and the Caribbean
+WB,Norway,Norway,NOR,Western Europe
+WB,Israel,Israel,ISR,Middle East and North Africa
+WB,Luxembourg,Luxembourg,LUX,Western Europe
+WB,Mexico,Mexico,MEX,Latin America and the Caribbean
+WB,Australia,Australia,AUS,"North America, Australia, and New Zealand"
+WB,New Zealand,New Zealand,NZL,"North America, Australia, and New Zealand"
+WB,Switzerland,Switzerland,CHE,Western Europe
+WB,Belgium,Belgium,BEL,Western Europe
+WB,Ireland,Ireland,IRL,Western Europe
+WB,Lithuania,Lithuania,LTU,Central and Eastern Europe
+WB,Austria,Austria,AUT,Western Europe
+WB,Canada,Canada,CAN,"North America, Australia, and New Zealand"
+WB,Slovenia,Slovenia,SVN,Central and Eastern Europe
+WB,Czechia,Czechia,CZE,Central and Eastern Europe
+WB,United Arab Emirates,United Arab Emirates,ARE,Middle East and North Africa
+WB,Germany,Germany,DEU,Western Europe
+WB,United Kingdom,United Kingdom,GBR,Western Europe
+WB,United States,United States,USA,"North America, Australia, and New Zealand"
+WB,Belize,Belize,BLZ,Latin America and the Caribbean
+WB,Poland,Poland,POL,Central and Eastern Europe
+WB,Uruguay,Uruguay,URY,Latin America and the Caribbean
+WB,Kosovo,Kosovo,XKX,Central and Eastern Europe
+WB,Kuwait,Kuwait,KWT,Middle East and North Africa
+WB,Serbia,Serbia,SRB,Central and Eastern Europe
+WB,Saudi Arabia,Saudi Arabia,SAU,Middle East and North Africa
+WB,France,France,FRA,Western Europe
+WB,Singapore,Singapore,SGP,Southeast Asia
+WB,Romania,Romania,ROU,Central and Eastern Europe
+WB,Brazil,Brazil,BRA,Latin America and the Caribbean
+WB,El Salvador,El Salvador,SLV,Latin America and the Caribbean
+WB,Spain,Spain,ESP,Western Europe
+WB,Estonia,Estonia,EST,Central and Eastern Europe
+WB,Italy,Italy,ITA,Western Europe
+WB,Panama,Panama,PAN,Latin America and the Caribbean
+WB,Argentina,Argentina,ARG,Latin America and the Caribbean
+WB,Kazakhstan,Kazakhstan,KAZ,Commonwealth of Independent States
+WB,Guatemala,Guatemala,GTM,Latin America and the Caribbean
+WB,Chile,Chile,CHL,Latin America and the Caribbean
+WB,Nicaragua,Nicaragua,NIC,Latin America and the Caribbean
+WB,Malta,Malta,MLT,Western Europe
+WB,Thailand,Thailand,THA,Southeast Asia
+WB,Latvia,Latvia,LVA,Central and Eastern Europe
+WB,Oman,Oman,OMN,Middle East and North Africa
+WB,Uzbekistan,Uzbekistan,UZB,Commonwealth of Independent States
+WB,Paraguay,Paraguay,PRY,Latin America and the Caribbean
+WB,Japan,Japan,JPN,East Asia
+WB,Bosnia and Herzegovina,Bosnia and Herzegovina,BIH,Central and Eastern Europe
+WB,Philippines,Philippines,PHL,Southeast Asia
+WB,Bahrain,Bahrain,BHR,Middle East and North Africa
+WB,Portugal,Portugal,PRT,Western Europe
+WB,Colombia,Colombia,COL,Latin America and the Caribbean
+WB,Ecuador,Ecuador,ECU,Latin America and the Caribbean
+WB,Honduras,Honduras,HND,Latin America and the Caribbean
+WB,Malaysia,Malaysia,MYS,Southeast Asia
+WB,Peru,Peru,PER,Latin America and the Caribbean
+WB,Russian Federation,Russian Federation,RUS,Commonwealth of Independent States
+WB,Cyprus,Cyprus,CYP,Western Europe
+WB,China,China,CHN,East Asia
+WB,Hungary,Hungary,HUN,Central and Eastern Europe
+WB,Trinidad and Tobago,Trinidad and Tobago,TTO,Latin America and the Caribbean
+WB,Montenegro,Montenegro,MNE,Central and Eastern Europe
+WB,Croatia,Croatia,HRV,Central and Eastern Europe
+WB,Jamaica,Jamaica,JAM,Latin America and the Caribbean
+WB,Bolivia,Bolivia,BOL,Latin America and the Caribbean
+WB,Dominican Republic,Dominican Republic,DOM,Latin America and the Caribbean
+WB,Mongolia,Mongolia,MNG,East Asia
+WB,Mauritius,Mauritius,MUS,Sub-Saharan Africa
+WB,Libya,Libya,LBY,Middle East and North Africa
+WB,Greece,Greece,GRC,Western Europe
+WB,Indonesia,Indonesia,IDN,Southeast Asia
+WB,Algeria,Algeria,DZA,Middle East and North Africa
+WB,Bulgaria,Bulgaria,BGR,Central and Eastern Europe
+WB,North Macedonia,North Macedonia,MKD,Central and Eastern Europe
+WB,Armenia,Armenia,ARM,Commonwealth of Independent States
+WB,Albania,Albania,ALB,Central and Eastern Europe
+WB,Tajikistan,Tajikistan,TJK,Commonwealth of Independent States
+WB,Georgia,Georgia,GEO,Commonwealth of Independent States
+WB,Nepal,Nepal,NPL,South Asia
+WB,Lao PDR,Lao PDR,LAO,Southeast Asia
+WB,Türkiye,Türkiye,TUR,Middle East and North Africa
+WB,South Africa,South Africa,ZAF,Sub-Saharan Africa
+WB,Mozambique,Mozambique,MOZ,Sub-Saharan Africa
+WB,Gabon,Gabon,GAB,Sub-Saharan Africa
+WB,Côte d'Ivoire,Côte d'Ivoire,CIV,Sub-Saharan Africa
+WB,Iraq,Iraq,IRQ,Middle East and North Africa
+WB,Guinea,Guinea,GIN,Sub-Saharan Africa
+WB,Namibia,Namibia,NAM,Sub-Saharan Africa
+WB,Cameroon,Cameroon,CMR,Sub-Saharan Africa
+WB,Nigeria,Nigeria,NGA,Sub-Saharan Africa
+WB,Azerbaijan,Azerbaijan,AZE,Commonwealth of Independent States
+WB,Senegal,Senegal,SEN,Sub-Saharan Africa
+WB,Pakistan,Pakistan,PAK,South Asia
+WB,Niger,Niger,NER,Sub-Saharan Africa
+WB,Ukraine,Ukraine,UKR,Commonwealth of Independent States
+WB,Morocco,Morocco,MAR,Middle East and North Africa
+WB,Tunisia,Tunisia,TUN,Middle East and North Africa
+WB,Mauritania,Mauritania,MRT,Sub-Saharan Africa
+WB,Kenya,Kenya,KEN,Sub-Saharan Africa
+WB,Uganda,Uganda,UGA,Sub-Saharan Africa
+WB,India,India,IND,South Asia
+WB,Chad,Chad,TCD,Sub-Saharan Africa
+WB,Burkina Faso,Burkina Faso,BFA,Sub-Saharan Africa
+WB,Benin,Benin,BEN,Sub-Saharan Africa
+WB,Mali,Mali,MLI,Sub-Saharan Africa
+WB,Cambodia,Cambodia,KHM,Southeast Asia
+WB,Ghana,Ghana,GHA,Sub-Saharan Africa
+WB,Myanmar,Myanmar,MMR,Southeast Asia
+WB,Togo,Togo,TGO,Sub-Saharan Africa
+WB,Jordan,Jordan,JOR,Middle East and North Africa
+WB,Liberia,Liberia,LBR,Sub-Saharan Africa
+WB,Madagascar,Madagascar,MDG,Sub-Saharan Africa
+WB,Zambia,Zambia,ZMB,Sub-Saharan Africa
+WB,Ethiopia,Ethiopia,ETH,Sub-Saharan Africa
+WB,Sri Lanka,Sri Lanka,LKA,South Asia
+WB,Bangladesh,Bangladesh,BGD,South Asia
+WB,Tanzania,Tanzania,TZA,Sub-Saharan Africa
+WB,Eswatini,Eswatini,SWZ,Sub-Saharan Africa
+WB,Lesotho,Lesotho,LSO,Sub-Saharan Africa
+WB,Comoros,Comoros,COM,Sub-Saharan Africa
+WB,Botswana,Botswana,BWA,Sub-Saharan Africa
+WB,Zimbabwe,Zimbabwe,ZWE,Sub-Saharan Africa
+WB,Malawi,Malawi,MWI,Sub-Saharan Africa
+WB,Lebanon,Lebanon,LBN,Middle East and North Africa
+WB,Sierra Leone,Sierra Leone,SLE,Sub-Saharan Africa
+WB,Afghanistan,Afghanistan,AFG,South Asia
+WB,Belarus,Belarus,BLR,Commonwealth of Independent States
+WB,Turkmenistan,Turkmenistan,TKM,Commonwealth of Independent States
+WB,Rwanda,Rwanda,RWA,Sub-Saharan Africa
+WB,Maldives,Maldives,MDV,South Asia
+WB,Burundi,Burundi,BDI,Sub-Saharan Africa
+WB,Haiti,Haiti,HTI,Latin America and the Caribbean
+WB,Central African Republic,Central African Republic,CAF,Sub-Saharan Africa
+WB,South Sudan,South Sudan,SSD,Sub-Saharan Africa
+WB,Qatar,Qatar,QAT,Middle East and North Africa
+WB,Bhutan,Bhutan,BTN,South Asia
+WB,Sudan,Sudan,SDN,Sub-Saharan Africa
+WB,Angola,Angola,AGO,Sub-Saharan Africa
+WB,Puerto Rico,Puerto Rico,PRI,Latin America and the Caribbean
+WB,Suriname,Suriname,SUR,Latin America and the Caribbean
+WB,Djibouti,Djibouti,DJI,Sub-Saharan Africa
+WB,Guyana,Guyana,GUY,Latin America and the Caribbean
+WB,Cuba,Cuba,CUB,Latin America and the Caribbean
