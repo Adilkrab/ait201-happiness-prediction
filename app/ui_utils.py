@@ -34,8 +34,8 @@ INDICATORS = OrderedDict([
     }),
     ("gdp_per_capita", {
         "label": "GDP per capita (PPP)", "unit": "current international $", "default": 15000.0,
-        "min": 0.0, "max": 1000000.0, "step": 500.0, "format": "%.2f",
-        "help": "Purchasing-power-adjusted GDP per person; not nominal USD.",
+        "min": 100.0, "max": 1000000.0, "step": 500.0, "format": "%.2f",
+        "help": "Purchasing-power-adjusted GDP per person; not nominal USD. Must be above 0 because the model uses its logarithm.",
     }),
     ("urban_population", {
         "label": "Urban population", "unit": "% of total population", "default": 60.0,
@@ -59,6 +59,9 @@ INDICATORS = OrderedDict([
     }),
 ])
 FEATURE_COLUMNS = list(INDICATORS.keys())
+# The final model (Performance_model.ipynb) uses 7 of the 8 raw indicators.
+# Exchange rate is left out because its scale depends on each country's currency.
+MODEL_FORM_COLUMNS = [name for name in FEATURE_COLUMNS if name != "exchange_rate"]
 CLASS_LABELS = ("Low", "Moderate", "High")
 
 

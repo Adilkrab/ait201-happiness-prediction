@@ -25,7 +25,7 @@ def show_prediction_result(predicted_class=None, probabilities=None, model_name=
     st.markdown(
         '<div class="aura-section"><div class="aura-kicker">MODEL OUTPUT</div>'
         '<div class="aura-section-title">Happiness prediction</div>'
-        '<div class="aura-section-desc">Predictions appear only after a compatible model is connected.</div></div>',
+        '<div class="aura-section-desc">Estimated by the saved classifier from the values above.</div></div>',
         unsafe_allow_html=True,
     )
 
@@ -34,10 +34,9 @@ def show_prediction_result(predicted_class=None, probabilities=None, model_name=
             '<div class="aura-result-pending">'
             '<span class="aura-result-orbit"></span>'
             '<div class="aura-result-title">Your scenario is ready.</div>'
-            '<div class="aura-result-copy">The final classifier is not connected yet. '
-            'Your eight indicator values have been validated and prepared. '
-            'When the model and fitted preprocessing pipeline are available, '
-            'its predicted category and probabilities will appear here.</div>'
+            '<div class="aura-result-copy">The saved classifier could not be loaded, so no prediction is shown. '
+            'Make sure models/best_model.joblib and models/model_info.json exist '
+            '(run notebooks/Performance_model.ipynb), then restart the app.</div>'
             '<div style="margin-top:16px"><span class="aura-tag">AWAITING MODEL CONNECTION</span></div>'
             '</div>',
             unsafe_allow_html=True,

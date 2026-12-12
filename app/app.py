@@ -1,8 +1,8 @@
 """AURA — World Happiness Intelligence.
 
-Person F's Streamlit interface: real charts, editable scenarios, model-agnostic
-prediction renderer. The model itself is intentionally NOT trained or inferred
-here; Person G should integrate a fitted compatible pipeline when available.
+Streamlit interface: real charts, editable scenarios and live predictions from
+the saved classifier (models/best_model.joblib, trained in
+notebooks/Performance_model.ipynb). Feature building lives in model_service.py.
 """
 
 from __future__ import annotations
@@ -16,10 +16,11 @@ import pandas as pd
 import streamlit as st
 
 from aura_styles import apply_theme, BRAND_SVG, ORBIT_SVG
+from model_service import build_model_row, load_model, predict
 from prediction_ui import show_prediction_result
 from ui_utils import (
-    CLASS_LABELS, DATA_PATH, FEATURE_COLUMNS, INDICATORS,
-    build_feature_row, feature_defaults, outside_training_range, read_data,
+    CLASS_LABELS, DATA_PATH, FEATURE_COLUMNS, INDICATORS, MODEL_FORM_COLUMNS,
+    feature_defaults, outside_training_range, read_data,
 )
 
 # ---------------------------------------------------------------------------
@@ -42,6 +43,17 @@ PAGES = ["Overview", "Scenario Studio", "Data Explorer", "Methodology"]
 @st.cache_data(show_spinner=False)
 def load_dataset(path: str) -> pd.DataFrame:
     return read_data(Path(path))
+
+
+@st.cache_resource(show_spinner=False)
+def get_model():
+    """Load the saved pipeline once per app session."""
+    return load_model()
+
+
+def model_label(info: dict) -> str:
+    return (f'{info["model"]} classifier · {len(info["features"])} indicators · '
+            f'cross-validated macro-F1 {info["cv_macro_f1"]:.3f}')
 
 
 def hero(eyebrow: str, title_html: str, copy: str, tag: str) -> None:
@@ -179,13 +191,13 @@ def show_overview(frame: pd.DataFrame | None) -> None:
                 .properties(height=280)
             )
             st.altair_chart(chart_style(bars), use_container_width=True)
-    st.caption("Baseline class boundaries: Low ≤ 5, Moderate > 5 and ≤ 6, High > 6. The final model should confirm these labels.")
+    st.caption("Class boundaries used by the model: Low ≤ 5, Moderate > 5 and ≤ 6, High > 6.")
 
     section("02 / YOUR WORKSPACE", "Explore. Imagine. Understand.", "Move between the scenario studio, observed data and transparent research notes using the left navigation.")
     a, b, c = st.columns(3, gap="medium")
     with a: feature_card("01 / IMAGINE", "Scenario Studio", "Create an imaginary country or edit the profile of a real country-year record.")
     with b: feature_card("02 / DISCOVER", "Data Explorer", "Compare countries and years, investigate relationships and inspect observed records.")
-    with c: feature_card("03 / INTERPRET", "Model Results", "See how the final trained classifier will fit into the interface—without invented outputs.")
+    with c: feature_card("03 / PREDICT", "Model Results", "Get a Low, Moderate or High prediction, with probabilities, from the team's trained classifier.")
 
 
 def starting_profile(frame: pd.DataFrame | None):
@@ -208,7 +220,7 @@ def starting_profile(frame: pd.DataFrame | None):
     subset = frame.loc[(frame["country"] == selected_country) & (frame["year"] == selected_year)]
     row = subset.iloc[0] if not subset.empty else None
     if row is not None:
-        n_missing = sum(pd.isna(row[key]) for key in FEATURE_COLUMNS)
+        n_missing = sum(pd.isna(row[key]) for key in MODEL_FORM_COLUMNS)
         if n_missing:
             st.warning(f"{n_missing} missing original inputs in this record. Dataset medians will supply editable defaults only.")
         else:
@@ -238,9 +250,12 @@ def show_scenario(frame: pd.DataFrame | None) -> None:
         "Scenario Studio  /  Interactive workspace",
         "Imagine a world.<br><em>Explore its potential.</em>",
         "Design a country profile, experiment with its economic and demographic conditions, and prepare it for your team's classifier.",
-        "8 EDITABLE INDICATORS · MODEL-READY INPUTS",
+        "7 MODEL INDICATORS · LIVE PREDICTION",
     )
-    note("Prediction engine:", "The uploaded project does not contain a saved final model. This UI will not invent predicted classes or confidence scores.")
+    if MODEL is not None:
+        note("Prediction engine:", model_label(MODEL_INFO) + ". Trained in notebooks/Performance_model.ipynb.")
+    else:
+        note("Prediction engine unavailable:", MODEL_ERROR or "The saved model could not be loaded.")
     section("01 / STARTING POINT", "Set the context", "Start with an imaginary country or choose editable starting values from the real dataset.")
     row, preset_key, name_default = starting_profile(frame)
 
@@ -248,7 +263,7 @@ def show_scenario(frame: pd.DataFrame | None) -> None:
         st.session_state["last_preset"] = preset_key
         st.session_state.pop("last_scenario", None)
 
-    section("02 / CREATE", "Build your country profile", "All values are raw World Bank indicators. Use field tooltips for units and definitions.")
+    section("02 / CREATE", "Build your country profile", "Enter raw World Bank values; GDP per capita and inflation are log-transformed automatically, as in training. Use field tooltips for units and definitions.")
     defaults = feature_defaults(frame)
     with st.form("aura_scenario_form", border=True):
         name = st.text_input("Scenario name", value=name_default, max_chars=72,
@@ -260,7 +275,6 @@ def show_scenario(frame: pd.DataFrame | None) -> None:
         with b: values["unemployment_rate"] = draw_field("unemployment_rate", preset_key, row, defaults)
         a, b = st.columns(2, gap="large")
         with a: values["gdp_per_capita"] = draw_field("gdp_per_capita", preset_key, row, defaults)
-        with b: values["exchange_rate"] = draw_field("exchange_rate", preset_key, row, defaults)
         st.markdown("#### People and population")
         a, b = st.columns(2, gap="large")
         with a: values["birth_rate"] = draw_field("birth_rate", preset_key, row, defaults)
@@ -269,17 +283,17 @@ def show_scenario(frame: pd.DataFrame | None) -> None:
         with a: values["life_expectancy"] = draw_field("life_expectancy", preset_key, row, defaults)
         with b: values["population_growth"] = draw_field("population_growth", preset_key, row, defaults)
         st.write("")
-        submitted = st.form_submit_button("Prepare my scenario", type="primary", use_container_width=True)
+        submitted = st.form_submit_button("Predict happiness class", type="primary", use_container_width=True)
 
     if submitted:
         if not name.strip():
             st.error("Please enter a scenario name before submitting.")
             st.session_state.pop("last_scenario", None)
         else:
-            input_data = {column: float(values[column]) for column in FEATURE_COLUMNS}
+            input_data = {column: float(values[column]) for column in MODEL_FORM_COLUMNS}
             try:
-                # Enforce exactly the baseline eight-input order.
-                build_feature_row(input_data)
+                if MODEL_INFO is not None:
+                    build_model_row(input_data, MODEL_INFO["features"])  # validates the inputs
                 st.session_state["last_scenario"] = {
                     "name": name.strip(), "input_data": input_data, "preset": preset_key,
                 }
@@ -287,47 +301,60 @@ def show_scenario(frame: pd.DataFrame | None) -> None:
                 st.error(f"Invalid scenario: {err}")
                 st.session_state.pop("last_scenario", None)
 
-    if st.toggle("Show exact model inputs", key="show_model_inputs"):
-        for indicator in FEATURE_COLUMNS:
+    if st.toggle("Show what each input means", key="show_model_inputs"):
+        for indicator in MODEL_FORM_COLUMNS:
             meta = INDICATORS[indicator]
             st.markdown(f'**{meta["label"]}** · {meta["unit"]}  \n{meta["help"]}')
-        st.caption("Currency exchange-rate levels should not be compared directly between countries without considering currencies.")
+        st.caption("Exchange rate is not used by the model: its scale depends on each country's currency, so it cannot be compared across countries.")
 
     submitted_result = st.session_state.get("last_scenario")
     if not submitted_result or submitted_result["preset"] != preset_key:
-        st.caption("Complete the form to see the scenario summary and model connection panel.")
+        st.caption("Complete the form and press the button to get a prediction.")
         return
 
     input_data = submitted_result["input_data"]
     section("03 / SCENARIO PROFILE", f'{submitted_result["name"]}',
-            "The following numbers come from your submitted fields, not from a prediction model.")
+            "The values you submitted.")
     cols = st.columns(4, gap="medium")
     with cols[0]: st.metric("GDP per capita · PPP", f'${input_data["gdp_per_capita"]:,.0f}')
     with cols[1]: st.metric("Life expectancy", f'{input_data["life_expectancy"]:.1f} years')
     with cols[2]: st.metric("Inflation", f'{input_data["inflation_rate"]:.1f}%')
     with cols[3]: st.metric("Unemployment", f'{input_data["unemployment_rate"]:.1f}%')
 
-    feature_row = build_feature_row(input_data)
+    predicted, probabilities, feature_row = None, None, None
+    if MODEL is not None:
+        try:
+            predicted, probabilities, feature_row = predict(MODEL, MODEL_INFO, input_data)
+        except Exception as err:  # keep the demo running if one input breaks the model
+            st.error(f"The model could not score this scenario: {err}")
+
     with st.expander("Inspect exact model inputs"):
+        st.markdown("**Values you entered**")
         st.json(input_data)
-        st.dataframe(feature_row, hide_index=True, use_container_width=True)
-        st.caption("Raw eight-feature inputs in baseline notebook order. Confirm compatibility with Person C's final fitted model.")
+        if feature_row is not None:
+            st.markdown("**Row sent to the model** (training feature order, with log transforms)")
+            st.dataframe(feature_row, hide_index=True, use_container_width=True)
         st.download_button("Export scenario (JSON)",
-            data=json.dumps({"scenario_name": submitted_result["name"], "raw_features": input_data}, indent=2),
+            data=json.dumps({"scenario_name": submitted_result["name"], "raw_features": input_data,
+                             "predicted_class": predicted, "probabilities": probabilities}, indent=2),
             file_name="aura_country_scenario.json", mime="application/json")
     if frame is not None:
         unusual = outside_training_range(input_data, frame)
         if unusual:
             st.warning("Outside the observed dataset range: " + ", ".join(unusual) + ". Model predictions may be unreliable for these inputs.")
 
-    show_prediction_result()
+    show_prediction_result(predicted, probabilities, model_label(MODEL_INFO) if MODEL_INFO else None)
+    if predicted is not None and MODEL_INFO["model"] == "AdaBoost":
+        st.caption("AdaBoost spreads its probabilities out by design, so they rarely go far above 50%. "
+                   "The highest one is the prediction; read the bars as a ranking, not as confidence.")
+    if row is not None and pd.notna(row["happiness_index"]):
+        st.caption(f'Observed in the data for this country-year: happiness index {row["happiness_index"]:.2f} '
+                   f'({row["happiness_band"]}). If you edited any values, the prediction reflects your edits.')
 
     if frame is not None:
         section("04 / DATA CONTEXT", "Your scenario in perspective", "Percentile position among observed records; higher percentiles do not automatically imply better well-being.")
         ranking = []
-        for key in FEATURE_COLUMNS:
-            if key == "exchange_rate":  # Local currency units make global percentiles misleading.
-                continue
+        for key in MODEL_FORM_COLUMNS:
             values_in_data = frame[key].dropna()
             if not values_in_data.empty:
                 rank = float((values_in_data <= input_data[key]).mean()) * 100
@@ -453,24 +480,27 @@ def show_methodology(frame: pd.DataFrame | None) -> None:
                 f'<div class="aura-panel-sub">{escape(explanation)}</div></div>',
                 unsafe_allow_html=True,
             )
-    st.caption("These cutoffs come from the baseline notebook in your team's main branch; the final model labels must be confirmed.")
+    st.caption("These are the cut-offs the final model was trained on.")
 
-    section("03 / FEATURE CONTRACT", "A single scenario is not a time series")
+    section("03 / THE MODEL", "Seven indicators, one snapshot")
     st.markdown(
-        "The current form collects **eight raw indicators** in the order defined by the baseline model. "
-        "The data dictionary also contains engineered trends, rolling means and volatility features. "
-        "A final model trained on those historical features **cannot accept only one invented country-year** "
-        "unless the team provides a compatible feature-building workflow or a separate raw-eight-feature model."
+        "The final classifier uses **seven indicators** chosen in the EDA: GDP per capita and inflation "
+        "(both log-transformed), life expectancy, birth rate, urban population, population growth and "
+        "unemployment. Exchange rate is left out because its scale depends on each currency. "
+        "None of the rolling or trend features are used, so a single made-up country-year is enough for a prediction. "
+        "Missing values are filled with training medians inside the saved pipeline."
     )
-    if st.toggle("Show the eight input columns", key="method_features"):
-        st.code("\n".join(FEATURE_COLUMNS), language="text")
+    if MODEL_INFO is not None:
+        st.markdown(f"**Model:** {model_label(MODEL_INFO)}. It was chosen by cross-validation grouped by country, "
+                    "so it was always tested on countries it had not seen during training.")
+        if st.toggle("Show the model's input columns", key="method_features"):
+            st.code("\n".join(MODEL_INFO["features"]), language="text")
     section("04 / INTERPRETATION", "Built for insight, not causality")
     st.markdown(
-        "Charts describe observed relationships. Predictions, when available, should come from a "
-        "saved fitted preprocessing pipeline and classifier. Correlation or a model's association with an "
+        "Charts describe observed relationships, and predictions come from a saved, fitted preprocessing "
+        "pipeline and classifier. Correlation or a model's association with an "
         "indicator does **not prove** that changing that indicator will cause happiness to increase or decrease."
     )
-    note("Model integration pending:", "Person C must provide the final compatible model and exact feature order. Person G can then connect real predictions and available probabilities to this UI.")
 
 
 # ---------------------------------------------------------------------------
@@ -481,6 +511,13 @@ try:
 except (OSError, ValueError, pd.errors.ParserError) as exc:
     data = None
     st.error(f"Could not load the processed dataset: {exc}")
+
+try:
+    MODEL, MODEL_INFO = get_model()
+    MODEL_ERROR = None
+except Exception as exc:  # missing files or an incompatible scikit-learn version
+    MODEL, MODEL_INFO = None, None
+    MODEL_ERROR = f"Could not load the saved model: {exc}"
 
 with st.sidebar:
     st.markdown(
@@ -494,7 +531,9 @@ with st.sidebar:
     st.markdown(
         '<div class="aura-status"><div class="aura-status-title">PROJECT STATUS</div>'
         f'<div class="aura-status-line">{"Dataset available" if data is not None else "Dataset unavailable"}</div>'
-        '<div class="aura-status-line pending">Final prediction model pending</div>'
+        + (f'<div class="aura-status-line">{escape(MODEL_INFO["model"])} model connected</div>'
+           if MODEL_INFO is not None else
+           '<div class="aura-status-line pending">Prediction model unavailable</div>') +
         '</div>', unsafe_allow_html=True,
     )
     st.markdown(
