@@ -1,0 +1,27 @@
+{
+  "model": "AdaBoost",
+  "features": [
+    "gdp_pc_log",
+    "life_expectancy",
+    "birth_rate",
+    "urban_population",
+    "population_growth",
+    "inflation_log",
+    "unemployment_rate"
+  ],
+  "class_labels": {
+    "0": "Low",
+    "1": "Moderate",
+    "2": "High"
+  },
+  "class_cut_offs": [
+    5.0,
+    6.0
+  ],
+  "best_params": {
+    "model__estimator__max_depth": 1,
+    "model__learning_rate": 0.5532496914298504,
+    "model__n_estimators": 77
+  },
+  "cv_macro_f1": 0.7208241677865657
+}
